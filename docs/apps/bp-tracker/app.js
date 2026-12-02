@@ -38,6 +38,9 @@ let MODE = "morning"; // "morning" | "evening"
 
 // ---- utils ----
 function num(v) {
+  // A blank field is missing data, not zero: Number("") is 0, which used
+  // to let incomplete saves pass validation and drag averages down.
+  if (v === null || v === undefined || String(v).trim() === "") return null;
   const n = Number(v);
   return Number.isFinite(n) ? n : null;
 }
@@ -183,7 +186,7 @@ function mean(arr) {
   return Math.round((s / xs.length) * 10) / 10;
 }
 
-async function refreshTrendTable() {
+async function refreshTrendTable(doneMsg) {
   setStatus("Loading last 7 days…");
   try {
     const rows = await getRowsDaily(50);
@@ -239,7 +242,8 @@ async function refreshTrendTable() {
     if (avg7DiaEl) avg7DiaEl.textContent = avgDia ?? "—";
     if (avg7PulEl) avg7PulEl.textContent = avgPul ?? "—";
 
-    setStatus("");
+    if (doneMsg) setStatus(doneMsg.text, doneMsg.kind);
+    else setStatus("");
   } catch (e) {
     setStatus(`Trend load failed: ${e.message}`, "bad");
   }
@@ -315,8 +319,7 @@ saveBtn?.addEventListener("click", async () => {
     };
     await postRow(dailyPayload);
 
-    setStatus(`Saved (${MODE}) ✅`, "ok");
-    await refreshTrendTable();
+    await refreshTrendTable({ text: `Saved (${MODE}) ✅`, kind: "ok" });
   } catch (e) {
     setStatus(`Save failed: ${e.message}`, "bad");
   } finally {
@@ -325,7 +328,7 @@ saveBtn?.addEventListener("click", async () => {
   }
 });
 
-refreshBtn?.addEventListener("click", refreshTrendTable);
+refreshBtn?.addEventListener("click", () => refreshTrendTable());
 
 modeMorningBtn?.addEventListener("click", () => setMode("morning"));
 modeEveningBtn?.addEventListener("click", () => setMode("evening"));
@@ -334,4 +337,5 @@ modeEveningBtn?.addEventListener("click", () => setMode("evening"));
 setMode("morning");
 computeAverages();
 refreshTrendTable();
-window.addEventListener("resize", () => refreshTrendTable());
+// (No resize reload: trend data does not change when the window resizes,
+// and each reload wiped the status message and hit the Sheet for nothing.)
