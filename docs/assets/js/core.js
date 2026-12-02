@@ -57,11 +57,10 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // ===== Sounds =====
-  // NOTE: This JS is loaded from /assets/js/
-  // Audio files live in /assets/audio/
-  // So we reference them as ../audio/<file>
+  // NOTE: new Audio() resolves relative to the PAGE (/apps/core/),
+  // not to this script, so audio paths use ../../assets/audio/<file>
 
-  const click = new Audio("../audio/click.mp3");
+  const click = new Audio("../../assets/audio/click.mp3");
   click.preload = "auto";
   click.volume = 0.45;
   const playClick = () => {
@@ -72,7 +71,7 @@ window.addEventListener("DOMContentLoaded", () => {
   };
 
   // NEW EXERCISE announcement (voice)
-  const newExerciseSound = new Audio("../audio/new_exercise.mp3");
+  const newExerciseSound = new Audio("../../assets/audio/new_exercise.mp3");
   newExerciseSound.preload = "auto";
   newExerciseSound.volume = 0.6;
   function playNewExerciseOnce() {
@@ -83,7 +82,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   // Countdown beep (use alert.wav as the “beep”)
-  const BEEP_SOURCES = ["../audio/alert.wav"];
+  const BEEP_SOURCES = ["../../assets/audio/alert.wav"];
   const beepPool = [];
   for (let i = 0; i < 4; i++) {
     const src = BEEP_SOURCES[i % BEEP_SOURCES.length];
@@ -118,7 +117,7 @@ window.addEventListener("DOMContentLoaded", () => {
     o.stop(t + dur + 0.02);
   }
 
-  const celebration = new Audio("../audio/celebration.mp3");
+  const celebration = new Audio("../../assets/audio/celebration.mp3");
   celebration.preload = "auto";
   celebration.volume = 0.7;
   function playCelebration() {
