@@ -441,6 +441,19 @@ function onSettingsChange() {
   render();
 }
 
+// Write the clamped settings back into the fields, so what is shown is
+// what the app actually uses. Hold was silently clamped to a minimum of
+// 10 (and Rest to 0-300, Rounds to 1-3): typing 3 left "3" on screen
+// while the timer ran 10s holds. Run this on "change" (blur/Enter), not
+// on every keystroke, so typing e.g. "120" is not fought mid-way.
+function normalizeSettingsFields() {
+  const { hold, rest, rounds } = readSettings();
+  if (els.holdSeconds) els.holdSeconds.value = String(hold);
+  if (els.restSeconds) els.restSeconds.value = String(rest);
+  if (els.rounds) els.rounds.value = String(rounds);
+  onSettingsChange();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // initial list render
   renderExerciseList();
@@ -464,6 +477,9 @@ document.addEventListener("DOMContentLoaded", () => {
   els.holdSeconds?.addEventListener("input", onSettingsChange);
   els.restSeconds?.addEventListener("input", onSettingsChange);
   els.rounds?.addEventListener("input", onSettingsChange);
+  els.holdSeconds?.addEventListener("change", normalizeSettingsFields);
+  els.restSeconds?.addEventListener("change", normalizeSettingsFields);
+  els.rounds?.addEventListener("change", normalizeSettingsFields);
   els.includeRest?.addEventListener("change", onSettingsChange);
 
   // default save button label
