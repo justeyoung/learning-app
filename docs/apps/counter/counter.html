@@ -7,7 +7,7 @@
 
   <!-- Night mode (shared) + page layout (scoped) -->
   <link rel="stylesheet" href="../../assets/css/style.css?v=19" />
-  <link rel="stylesheet" href="../../assets/js/counter.js?=19" />
+  <link rel="stylesheet" href="../../assets/css/counter.css?v=20" />
 </head>
 <body>
   <div class="counter-page">
@@ -46,10 +46,10 @@
     <a href="../../index.html" class="home-btn">Home</a>
   </div>
 
-  <script src="counter.js?v=19"></script>
+  <script src="../../assets/js/counter.js?v=20"></script>
   <script>
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("service-worker.js").catch(console.error);
+      navigator.serviceWorker.register("../../service-worker.js").catch(console.error);
     }
   </script>
 </body>
