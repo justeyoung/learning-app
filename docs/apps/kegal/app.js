@@ -184,8 +184,15 @@ window.addEventListener("DOMContentLoaded", () => {
         const { hold, rest, reps, setsTarget } = readSettings();
 
         if (state.phase === "HOLD") {
-          state.phase = "REST";
-          state.secondsLeft = rest;
+          if (state.rep === reps && state.set === setsTarget) {
+            // Last rep of the last set: finish here, no extra Rest after it
+            state.phase = "DONE";
+            state.secondsLeft = 0;
+            stopInterval();
+          } else {
+            state.phase = "REST";
+            state.secondsLeft = rest;
+          }
         } else if (state.phase === "REST") {
           if (state.rep < reps) {
             state.rep += 1;
@@ -223,6 +230,13 @@ window.addEventListener("DOMContentLoaded", () => {
   // -------- Event listeners --------
   els.holdSeconds?.addEventListener("input", syncRestWithHold);
   els.restEqualsHold?.addEventListener("change", syncRestWithHold);
+
+  // Refresh the Rep/Set totals as soon as a setting is edited,
+  // instead of waiting for Start/Reset to re-render them.
+  els.reps?.addEventListener("input", render);
+  els.setsTarget?.addEventListener("input", render);
+  els.holdSeconds?.addEventListener("input", render);
+  els.restSeconds?.addEventListener("input", render);
 
   els.startBtn?.addEventListener("click", () => {
     if (!state.running) startSession();
