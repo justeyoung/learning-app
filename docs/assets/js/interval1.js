@@ -1,24 +1,24 @@
 // interval1.js — Japanese Interval Walking (3-min phases) + mp3 cues + 5s beep + skip
 // Audio files live in: /assets/audio/
-// This JS lives in:     /assets/js/
-// So audio paths use:   ../audio/<file>
+// NOTE: new Audio() resolves relative to the PAGE (/apps/interval/),
+// not to this script, so audio paths use: ../../assets/audio/<file>
 
 const PHASE_LEN = 180; // seconds (3 minutes)
 
 const plan = [
-  { name: "Warm-up",  type: "warm", secs: PHASE_LEN, audio: "../audio/Warm_up.mp3" },
-  { name: "Fast",     type: "fast", secs: PHASE_LEN, audio: "../audio/Walk_faster.mp3" },
-  { name: "Slow",     type: "slow", secs: PHASE_LEN, audio: "../audio/Walk_slowly.mp3" },
-  { name: "Fast",     type: "fast", secs: PHASE_LEN, audio: "../audio/Walk_faster.mp3" },
-  { name: "Slow",     type: "slow", secs: PHASE_LEN, audio: "../audio/Walk_slowly.mp3" },
-  { name: "Fast",     type: "fast", secs: PHASE_LEN, audio: "../audio/Walk_faster.mp3" },
-  { name: "Slow",     type: "slow", secs: PHASE_LEN, audio: "../audio/Walk_slowly.mp3" },
-  { name: "Fast",     type: "fast", secs: PHASE_LEN, audio: "../audio/Walk_faster.mp3" },
-  { name: "Slow",     type: "slow", secs: PHASE_LEN, audio: "../audio/Walk_slowly.mp3" },
-  { name: "Cool-down",type: "cool", secs: PHASE_LEN, audio: "../audio/Cool_down.mp3" },
+  { name: "Warm-up",  type: "warm", secs: PHASE_LEN, audio: "../../assets/audio/Warm_up.mp3" },
+  { name: "Fast",     type: "fast", secs: PHASE_LEN, audio: "../../assets/audio/Walk_faster.mp3" },
+  { name: "Slow",     type: "slow", secs: PHASE_LEN, audio: "../../assets/audio/Walk_slowly.mp3" },
+  { name: "Fast",     type: "fast", secs: PHASE_LEN, audio: "../../assets/audio/Walk_faster.mp3" },
+  { name: "Slow",     type: "slow", secs: PHASE_LEN, audio: "../../assets/audio/Walk_slowly.mp3" },
+  { name: "Fast",     type: "fast", secs: PHASE_LEN, audio: "../../assets/audio/Walk_faster.mp3" },
+  { name: "Slow",     type: "slow", secs: PHASE_LEN, audio: "../../assets/audio/Walk_slowly.mp3" },
+  { name: "Fast",     type: "fast", secs: PHASE_LEN, audio: "../../assets/audio/Walk_faster.mp3" },
+  { name: "Slow",     type: "slow", secs: PHASE_LEN, audio: "../../assets/audio/Walk_slowly.mp3" },
+  { name: "Cool-down",type: "cool", secs: PHASE_LEN, audio: "../../assets/audio/Cool_down.mp3" },
 ];
 
-const celebrationSrc = "../audio/celebration.mp3";
+const celebrationSrc = "../../assets/audio/celebration.mp3";
 const totalSecs = plan.reduce((s, p) => s + p.secs, 0);
 
 // --- DOM helpers ---
