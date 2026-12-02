@@ -8,7 +8,7 @@ let EXERCISES = [];
 let currentLevel = 1;
 
 // ---- Defaults ----
-const ROUNDS = 3;                // fixed straight sets
+let ROUNDS = 3;                  // selected via Rounds chips (default 3, as before)
 let breakSeconds = 40;           // default break
 const prepSeconds = 3;
 let perExerciseSeconds = [45,45,45,45,45,45]; // editable per exercise
@@ -59,6 +59,17 @@ $$('.level-card').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     currentLevel = parseInt(btn.dataset.level,10);
     openLevel(currentLevel);
+  });
+});
+
+// ---- Rounds chips (1/2/3) ----
+// Previously these had no wiring at all: ROUNDS was fixed at 3 while
+// the HTML highlighted 1. Tapping a chip now sets ROUNDS and moves
+// the highlight to the tapped chip.
+$$('#rounds-chips .chip').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    ROUNDS = parseInt(btn.dataset.rounds,10) || 3;
+    $$('#rounds-chips .chip').forEach(b=>b.classList.toggle('selected', b===btn));
   });
 });
 $('#back-to-home').addEventListener('click', ()=> show('#screen-home'));
