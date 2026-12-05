@@ -1,7 +1,7 @@
 // service-worker.js — offline cache for /docs site
 // Bump CACHE_NAME whenever you change file paths or add/remove assets.
 
-const CACHE_NAME = "exercise-app-v20";
+const CACHE_NAME = "exercise-app-v21";
 
 const ASSETS_TO_CACHE = [
   "./",
@@ -36,6 +36,7 @@ const ASSETS_TO_CACHE = [
   "./apps/bp-tracker/index.html",
   "./apps/bp-tracker/info.html",
   "./apps/isometric/index.html",
+  "./apps/breathing/index.html",
 
   // Minimal audio used by apps
   "./assets/audio/alert.wav",
